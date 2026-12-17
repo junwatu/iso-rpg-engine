@@ -1,6 +1,6 @@
 /* Paper surfaces shared by every overlay, then pace, stamina and the menus on the ground. */
 
-.action-bar, .ground-actions, .backpack, .journal, .discovery, .scoreboard, .npc-name {
+.action-bar, .ground-actions, .backpack, .journal, .discovery, .scoreboard, .npc-name, .settings, .fight-card {
   background-color: var(--paper);
   background-image: var(--paper-bg);
   background-size: 170px 170px, auto, auto, auto;
@@ -258,6 +258,17 @@
 .npc-name:hover, .npc-name:focus-visible {
   color: var(--vermilion);
 }
+/* Outlaws carry a vermilion tag that only warns; clicks pass through it to the ground. */
+.npc-name.hostile {
+  pointer-events: none;
+  cursor: default;
+  rotate: 1.2deg;
+  color: var(--vermilion);
+  border-color: var(--vermilion);
+}
+.npc-name.hostile::after {
+  border-color: var(--vermilion);
+}
 
 .scoreboard {
   position: fixed;
@@ -309,4 +320,10 @@
   font: 500 17px/1.35 var(--hand);
   color: var(--moss-deep);
   white-space: pre-line;
+}
+/* On narrow screens the scoreboard and the fight card sit below the corner Menu tab. */
+@media (max-width: 640px) {
+  .scoreboard {
+    top: calc(max(var(--edge), env(safe-area-inset-top)) + 46px);
+  }
 }

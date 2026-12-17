@@ -7,11 +7,12 @@ const SAVED = 'pace' // where the choice is kept in this browser
 export class Hud {
   #notice
 
-  // `walker` is told about every change.
-  constructor(walker, sparring, harvest, daylight) {
+  // `walker` is told about every change. `busy` answers whether something like a fight holds the hero.
+  constructor(walker, sparring, harvest, daylight, busy = () => false) {
     this.walker = walker
     this.daylight = daylight
     this.harvest = harvest
+    this.busy = busy
     this.button = document.createElement('button')
     this.button.className = 'pace'
     this.button.onclick = () => this.toggle()
@@ -40,10 +41,10 @@ export class Hud {
         spar.hidden = !npc
         if (!npc) return
         spar.textContent = 'Spar with ' + npc.name
-        spar.disabled = !!walker.action || !!sparring.target
+        spar.disabled = !!walker.action || !!sparring.target || this.busy()
         spar.onclick = () => {
           this.dismiss()
-          if (!sparring.start(npc)) this.#blocked()
+          if (this.busy() || !sparring.start(npc)) this.#blocked()
         }
       })
     }
@@ -186,7 +187,8 @@ export class Hud {
     if (this.prompt.textContent === text) return
     this.prompt.textContent = text
     this.rest.textContent = label
-    this.rest.disabled = this.energy.disabled = action === 'rise' || this.walker.handlingItem || !!this.walker.work
+    this.rest.disabled = this.energy.disabled =
+      action === 'rise' || this.walker.handlingItem || !!this.walker.work || this.busy()
     this.energy.title = action ? label : 'Rest where you stand to regain stamina faster'
   }
 

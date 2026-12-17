@@ -16,23 +16,41 @@ const ACTIONS = {
   m: ['page', 'map'],
   i: ['page', 'inventory'],
   c: ['page', 'character'],
-  escape: ['page', 'menu'],
   l: ['lantern'],
   r: ['pace'],
 }
 
 export function attachKeyboard({ report, send }) {
   const held = new Set()
-  addEventListener('keydown', ({ key, repeat, ctrlKey, metaKey, target }) => {
-    if (repeat || ctrlKey || metaKey || target instanceof HTMLInputElement || target instanceof HTMLSelectElement)
-      return
+  addEventListener('keydown', (event) => {
+    const { key, repeat, ctrlKey, metaKey, target } = event
+    if (repeat || ctrlKey || metaKey) return
     const name = key.toLowerCase()
+    // Escape always asks for the menu, even while a slider or select has focus.
+    if (name === 'escape') {
+      send('page', 'menu')
+      return
+    }
+    if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement) return
     held.add(name)
     if (name in WAYS) report('mouse')
-    if (ACTIONS[name]) send(...ACTIONS[name])
+    if (name === ' ') {
+      // Space strikes in a fight. When a button has focus, leave the press to that button.
+      if (target instanceof HTMLButtonElement) return
+      event.preventDefault()
+      send('strike')
+    } else if (name === 'f') send('guard', true)
+    else if (ACTIONS[name]) send(...ACTIONS[name])
   })
-  addEventListener('keyup', ({ key }) => held.delete(key.toLowerCase()))
-  addEventListener('blur', () => held.clear())
+  addEventListener('keyup', ({ key }) => {
+    const name = key.toLowerCase()
+    held.delete(name)
+    if (name === 'f') send('guard', false)
+  })
+  addEventListener('blur', () => {
+    held.clear()
+    send('guard', false)
+  })
   return () => {
     const ways = [...held].filter((key) => key in WAYS).map((key) => WAYS[key])
     if (!ways.length) return null

@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5180.
+Open http://localhost:5180. The human adventure is at `/`, and the fox's wander through the same world is at `/fox.html`.
 
 ## How a frame is made
 
@@ -138,6 +138,11 @@ The body is described by measured cross-sections in `form.py`. Clothes are that 
 | Turn the camera | Q and E | Shoulders | |
 | Choose in a menu | Click, or arrows and Enter | D-pad or left stick, A | Tap |
 | Use the other hand in inventory | Right-click an item or drag it to a hand | Left trigger on the focused item | Drag to a hand |
+| Map | M | | |
+| Journal, inventory, skills | The Journal and Bag buttons, C | | Tap the buttons |
+| Strike, in a fight | Space, click, or the Strike note | A | Tap Strike |
+| Guard, in a fight | Hold F, right-click, or hold the Guard note | Tap B | Hold Guard |
+| Settings and menu | Esc, or the Menu button | Start | Menu |
 
 ## Layout
 

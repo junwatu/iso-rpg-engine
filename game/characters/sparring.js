@@ -7,8 +7,8 @@ const STEP = 1 / 120
 const REACH = DISTANCE + 0.18
 const MAX_HEIGHT_DIFFERENCE = 0.55
 
-// Both the opening approach and pursuit need a stance within scoring range.
-function approach(walker, target) {
+// Both the opening approach and pursuit need a stance within scoring range. Encounters share this.
+export function approach(walker, target) {
   const { land } = walker
   const [x, , z] = walker.actor.position
   const [tx, ty, tz] = target.position

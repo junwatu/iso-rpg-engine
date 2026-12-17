@@ -114,6 +114,153 @@ body {
   touch-action: none;
 }
 
+/* The boot sheet: shown from the first paint until the world has something to see. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 50% 34%, #3b3024 0, transparent 64%),
+    radial-gradient(ellipse at 50% 108%, #0b0806 0, transparent 72%),
+    #17120d;
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+.boot.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.boot-card {
+  position: relative;
+  width: min(430px, 100%);
+  box-sizing: border-box;
+  padding: 32px 34px 22px;
+  text-align: center;
+  background-color: var(--paper);
+  background-image: var(--paper-bg);
+  background-size: 170px 170px, auto, auto, auto;
+  background-blend-mode: soft-light, normal, normal, normal;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px 11px 6px 10px / 10px 6px 12px 5px;
+  rotate: -0.5deg;
+  box-shadow: 4px 6px 0 #00000038, 0 26px 60px #000000a6;
+  color: var(--ink);
+}
+/* A strip of masking tape across the top corner, as on a page pinned to a desk. */
+.boot-card::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 30px;
+  width: 82px;
+  height: 20px;
+  rotate: -4deg;
+  background: repeating-linear-gradient(90deg, #d9c48bc9 0 5px, #ccb478c9 5px 10px);
+  box-shadow: 0 1px 3px #00000038;
+  clip-path: polygon(0 18%, 4% 0, 96% 6%, 100% 24%, 98% 86%, 93% 100%, 5% 94%, 0 78%);
+}
+.boot-card::after {
+  content: "";
+  position: absolute;
+  right: -14px;
+  bottom: -17px;
+  width: 78px;
+  height: 54px;
+  rotate: 10deg;
+  background: url("../assets/ui/ink-sprig.svg") center / contain no-repeat;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.boot-kicker {
+  margin: 0;
+  font: 600 10.5px/1.2 var(--text);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+}
+.boot-title {
+  margin: 8px 0 3px;
+  font: 400 56px/1 var(--display);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.boot-sub {
+  margin: 0 0 22px;
+  font: italic 400 16px/1.35 var(--text);
+  color: var(--ink-soft);
+}
+.boot-track {
+  height: 11px;
+  box-sizing: border-box;
+  background: #fbf5e6;
+  border: 1.4px solid var(--ink-soft);
+  border-radius: 4px 7px 5px 8px / 7px 4px 8px 5px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px #2e261d1f;
+}
+.boot-track i {
+  display: block;
+  height: 100%;
+  width: 4%;
+  background: linear-gradient(90deg, #86a067, #55754a 65%, #425b39);
+  transition: width 0.4s ease;
+}
+.boot-stage {
+  margin: 9px 0 0;
+  min-height: 1.3em;
+  font: italic 400 15px/1.3 var(--text);
+  color: var(--ink-soft);
+}
+.boot-tip {
+  margin: 17px 0 0;
+  padding-top: 11px;
+  min-height: 2.5em;
+  border-top: 1px dashed var(--ink-faint);
+  font: 500 19px/1.25 var(--hand);
+  color: var(--moss-deep);
+}
+.boot.failed .boot-track i {
+  background: var(--vermilion);
+  width: 100% !important;
+}
+.boot.failed .boot-stage {
+  color: var(--vermilion);
+  font-style: normal;
+}
+.boot.failed .boot-tip {
+  color: var(--ink-faint);
+  font-family: var(--text);
+  font-size: 14px;
+  font-style: italic;
+}
+.calm .boot-card {
+  rotate: none;
+}
+.calm .boot-track i {
+  transition: none;
+}
+
+/* A dark blanket drawn across the scene when the hero falls, so waking feels like waking. */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #17120d;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.curtain.on {
+  opacity: 1;
+}
+.calm .curtain {
+  transition-duration: 0.2s;
+}
+
 /* The stick that appears under a thumb, drawn like a pencil ring on the grass. */
 .stick {
   position: fixed;

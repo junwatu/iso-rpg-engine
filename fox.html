@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Stillmere · Fox</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/game/client/client.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="boot" class="boot" role="status" aria-live="polite">
+      <div class="boot-card">
+        <p class="boot-kicker">An isometric field journal</p>
+        <h1 class="boot-title">Stillmere</h1>
+        <p class="boot-sub">A fox's wander through thirteen wild places</p>
+        <div class="boot-track"><i id="boot-bar"></i></div>
+        <p class="boot-stage" id="boot-stage">Waking the engine…</p>
+        <p class="boot-tip" id="boot-tip"></p>
+      </div>
+    </div>
+    <script type="module" src="/game/client/fox-main.js"></script>
+  </body>
+</html>

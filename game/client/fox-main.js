@@ -1,5 +1,5 @@
-// The fox game: the same world, camera and walking as main.js, with the fox for a hero. The human
-// adventurer lives on in human.html; everything that needs hands stays there.
+// The fox game: the same world, camera and walking as main.js, with the fox for a hero. It lives at
+// fox.html; the human adventure is the main page, and everything that needs hands stays there.
 import { Engine } from '../../engine/engine.js'
 import { loadModel } from '../../engine/model.js'
 import { loadCharacter } from '../characters/character.js'
@@ -10,14 +10,19 @@ import { Walker } from '../characters/walker.js'
 import { Daylight } from '../scene/daylight.js'
 import { START } from '../scene/map.js'
 import { Realm } from '../scene/realm.js'
+import { waterAt } from '../scene/water.js'
+import { Soundscape } from './audio.js'
 import { createCloseUp } from './closeup.js'
 import { Glide, settle } from './ease.js'
 import { Guide } from './guide.js'
 import { Input } from './input/input.js'
+import { Preferences, applyCalm, qualityScale } from './preferences.js'
 import { FoxCreationScreen, savedFox } from './screens/fox-creation.js'
+import { BootScreen } from './screens/boot.js'
 import { Hud } from './screens/hud.js'
 import { JournalScreen } from './screens/journal.js'
 import { Names } from './screens/names.js'
+import { SettingsScreen } from './screens/settings.js'
 import { loadJournal } from './training.js'
 import props from '../assets/props/props.glb?url'
 import woodland from '../assets/props/woodland.glb?url'
@@ -31,7 +36,7 @@ const PLACE = new URLSearchParams(location.search).get('at')?.split(',').map(Num
 
 // The game itself: the fox walks, the world follows, and the camera keeps both in view. Returns what
 // has to be done every frame.
-function createGame(engine, realm, hero, walker, input, npcs, daylight) {
+function createGame(engine, realm, hero, walker, input, npcs, daylight, { prefs, sound }) {
   const { camera } = engine
   let zoom = ZOOM.start
   let rate = DRAW_BACK
@@ -42,12 +47,41 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
   const hud = new Hud(walker, null, null, daylight) // no sparring, no herbs, no firepits: a fox has no hands
   const journal = loadJournal(hero.name)
   walker.boons = journal.effects
-  const journalScreen = new JournalScreen(journal)
+  const journalScreen = new JournalScreen(journal, null, () => hero.position)
   hud.bar.append(journalScreen.toggle)
   const names = new Names(npcs, (npc, detail) => {
     const [x, , z] = npc.actor.position
     hud.choose(detail, () => guide.travel([x, z]), null, npc)
   })
+
+  const settings = new SettingsScreen(prefs, {
+    sound,
+    onOpen: () => {
+      hud.dismiss()
+      journalScreen.close()
+      sound.setPaused(true)
+      sound.tap()
+    },
+    onClose: () => {
+      sound.setPaused(false)
+      sound.tap()
+    },
+    onReturn: () => {
+      location.href = location.pathname
+    },
+  })
+  settings.listen(input)
+  journalScreen.toggle.addEventListener('click', () => settings.close())
+
+  engine.renderScale = qualityScale(prefs.get('quality'))
+  prefs.onChange((key, value) => {
+    if (key === 'quality') engine.renderScale = qualityScale(value)
+    else if (key === 'calm') applyCalm(prefs)
+    else if (key === 'volume' || key === 'ambience' || key === 'effects')
+      sound.setVolumes({ volume: prefs.get('volume'), ambience: prefs.get('ambience'), effects: prefs.get('effects') })
+    else if (key === 'pace' && walker.running !== (value === 'run')) hud.toggle()
+  })
+  if (walker.running !== (prefs.get('pace') === 'run')) hud.toggle()
 
   const choose = (detail, tap = false) => {
     const [x, , z] = engine.pick(detail.x, detail.y)
@@ -56,22 +90,42 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
     else hud.choose(detail, () => guide.travel([x, z]), null, npc)
   }
   input.addEventListener('walk', ({ detail }) => {
+    if (settings.open) return
     if (input.device === 'touch') choose({ ...detail, left: detail.x, top: detail.y }, true)
     else guide.go(detail)
   })
-  input.addEventListener('actions', ({ detail }) => choose(detail))
-  input.addEventListener('focus', ({ detail }) => hud.focus(detail))
-  input.addEventListener('confirm', (event) => hud.confirm(event))
+  input.addEventListener('actions', ({ detail }) => {
+    if (settings.open) return
+    choose(detail)
+  })
+  input.addEventListener('focus', ({ detail }) => {
+    if (!settings.open) hud.focus(detail)
+  })
+  input.addEventListener('confirm', (event) => {
+    if (!settings.open) hud.confirm(event)
+  })
   input.addEventListener('back', () => {
+    if (settings.open) return settings.close()
     hud.dismiss()
     journalScreen.close()
   })
   input.addEventListener('page', ({ detail }) => {
+    if (detail === 'menu') {
+      if (settings.open) return settings.close()
+      if (hud.open) return hud.dismiss()
+      if (journalScreen.open) return journalScreen.close()
+      hud.dismiss()
+      settings.openPanel()
+      return
+    }
+    if (settings.open) return
     hud.dismiss()
-    if (detail === 'map') journalScreen.togglePanel()
+    if (detail === 'map') journalScreen.togglePanel('map')
     else journalScreen.close()
   })
-  input.addEventListener('pace', () => hud.toggle())
+  input.addEventListener('pace', () => {
+    if (!settings.open) hud.toggle()
+  })
   input.addEventListener('zoom', ({ detail }) => {
     zoom = Math.min(ZOOM.max, Math.max(ZOOM.min, zoom * detail))
     rate = ZOOM.rate
@@ -79,17 +133,30 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
   input.addEventListener('turn', ({ detail }) => camera.turn(detail))
 
   const frame = (seconds) => {
+    const paused = settings.open
     const browsing = input.device === 'controller' && (hud.open || journalScreen.open)
-    walker.steer = browsing ? null : input.steer && camera.toGround(input.steer)
-    guide.update(seconds, input.lead)
-    walker.update(seconds)
-    const found = journal.visit(hero.position)
-    if (found.length) journalScreen.announce(found)
-    journalScreen.update()
-    if (daylight.advance(seconds, walker.sleepSeconds, walker.moving)) engine.sun = daylight.sun
-    for (const npc of npcs) npc.update(seconds, hero, false)
-    hud.update()
-    realm.follow([hero.position[0], hero.position[2]])
+    walker.steer = paused || browsing ? null : input.steer && camera.toGround(input.steer)
+    if (!paused) {
+      guide.update(seconds, input.lead)
+      walker.update(seconds)
+      const found = journal.visit(hero.position)
+      if (found.length) {
+        journalScreen.announce(found)
+        sound.chime()
+      }
+      journalScreen.update()
+      if (daylight.advance(seconds, walker.sleepSeconds, walker.moving)) engine.sun = daylight.sun
+      for (const npc of npcs) npc.update(seconds, hero, false)
+      hud.update()
+      realm.follow([hero.position[0], hero.position[2]])
+      const [hx, , hz] = hero.position
+      const { edge } = waterAt(hx, hz)
+      const water = Number.isFinite(edge) ? Math.max(0, Math.min(1, 1 - Math.max(0, edge) / 10)) : 0
+      sound.update(seconds, { moving: walker.moving, running: walker.running, water })
+    } else {
+      journalScreen.update()
+      hud.update()
+    }
 
     camera.viewHeight = Math.exp(scale.toward(Math.log(zoom), rate, seconds, 1e-5))
     const rests = !walker.moving && !scale.velocity
@@ -107,12 +174,16 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
   }
   frame.journal = journal
   frame.journalScreen = journalScreen
+  frame.extra = { settings, prefs, sound, hud, guide }
   return frame
 }
 
-async function start(screen) {
+async function start(boot, prefs, sound, screen) {
+  boot.stage('Waking the engine…', 0.05)
   const canvas = document.getElementById('view')
   const engine = await Engine.create(canvas)
+  engine.renderScale = qualityScale(prefs.get('quality'))
+  boot.stage('Reading the land…', 0.14)
   const daylight = new Daylight()
   engine.sun = daylight.sun
   const realm = new Realm(engine)
@@ -121,6 +192,7 @@ async function start(screen) {
   const [fox, equipment, goods] = await Promise.all([
     loadFox(look), loadModel(props), loadModel(woodland), realm.prepare(place),
   ])
+  boot.stage('Shaping the fox…', 0.26)
   const hero = engine.addActor(fox.skeleton, fox.parts)
   hero.sizes = fox.sizes
   const walker = new Walker(hero, fox.motions, realm.land, fox.walkClip, fox.speeds)
@@ -168,10 +240,19 @@ async function start(screen) {
     requestAnimationFrame(frame)
   })
 
-  await realm.enter(place, (share) => screen?.report(share), screen && openScreen)
+  await realm.enter(place, (share) => {
+    boot.stage(
+      share < 0.3 ? 'Drawing the hills…' : share < 0.62 ? 'Planting the woods…' : share < 0.88 ? 'Waking the birds…' : 'Almost there…',
+      0.28 + share * 0.64,
+    )
+    screen?.report(share)
+  }, screen && openScreen)
   if (screen) {
+    // The creation screen is behind the boot sheet; lift the sheet only once the land is ready.
+    boot.stage('The road is ready', 1)
+    boot.done()
     hero.name = (await screen.finished).name
-    document.title = `${hero.name} · Fox`
+    document.title = `${hero.name} · Fox · Stillmere`
   } else {
     hero.name = savedFox().name ?? 'Fox'
     stand()
@@ -190,15 +271,25 @@ async function start(screen) {
       }),
     )
   }
-  view = createGame(engine, realm, hero, walker, input, npcs, daylight)
+  view = createGame(engine, realm, hero, walker, input, npcs, daylight, { prefs, sound })
+  boot.stage('The road is ready', 1)
+  boot.done()
   Object.assign(window, {
     engine, hero, walker, land: realm.land, realm, advance, daylight,
-    journal: view.journal, journalScreen: view.journalScreen,
+    journal: view.journal, journalScreen: view.journalScreen, ...view.extra,
   }) // for the console
 }
 
+const boot = new BootScreen()
+const prefs = new Preferences()
+applyCalm(prefs)
+const sound = new Soundscape({ volume: prefs.get('volume'), ambience: prefs.get('ambience'), effects: prefs.get('effects') })
+const wake = () => sound.unlock()
+addEventListener('pointerdown', wake, { capture: true, once: true })
+addEventListener('keydown', wake, { capture: true, once: true })
 const screen = PLACE ? null : new FoxCreationScreen()
-start(screen).catch((error) => {
+start(boot, prefs, sound, screen).catch((error) => {
   console.error(error)
+  boot.fail(error.message)
   screen?.fail(error.message)
 })

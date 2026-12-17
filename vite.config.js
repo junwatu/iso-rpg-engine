@@ -6,7 +6,7 @@ export default {
   build: {
     target: 'esnext',
     assetsInlineLimit: 0,
-    rollupOptions: { input: { main: 'index.html', human: 'human.html' } },
+    rollupOptions: { input: { main: 'index.html', fox: 'fox.html' } },
   },
   assetsInclude: ['**/*.glb'],
 }

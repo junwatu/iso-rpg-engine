@@ -1,0 +1,174 @@
+/* The fight card: paper pips for health, a line of advice, and the Guard and Strike notes. */
+
+.fight-card {
+  position: fixed;
+  z-index: 7;
+  top: max(var(--edge), env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% 0;
+  width: min(430px, 96vw);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 14px 12px;
+  text-align: center;
+  rotate: 0.3deg;
+}
+/* A short strip of tape holding the card to the top of the scene. */
+.fight-card::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 34px;
+  width: 58px;
+  height: 15px;
+  rotate: -4deg;
+  background: repeating-linear-gradient(90deg, #d9c48bb3 0 5px, #ccb478b3 5px 10px);
+  box-shadow: 0 1px 2px #00000026;
+  clip-path: polygon(0 18%, 4% 0, 96% 6%, 100% 24%, 98% 86%, 93% 100%, 5% 94%, 0 78%);
+  pointer-events: none;
+}
+.fight-sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 10px;
+}
+.fight-side {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  min-width: 0;
+}
+.fight-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 19px/1.1 var(--display);
+  color: var(--ink);
+}
+.fight-side.foe .fight-name {
+  color: var(--vermilion);
+}
+.fight-vs {
+  font: italic 400 15px/1 var(--text);
+  color: var(--ink-faint);
+}
+.fight-pips {
+  display: flex;
+  gap: 5px;
+}
+.fight-pips i {
+  width: 13px;
+  height: 13px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ink);
+  border-radius: 54% 46% 50% 50% / 46% 54% 52% 48%;
+  background: radial-gradient(circle at 38% 32%, #a9c088, #55754a 68%, #3a4f31);
+  box-shadow: 1px 1px 0 #2e261d26;
+  transition: background 0.2s, opacity 0.2s, scale 0.2s;
+}
+.fight-side.foe .fight-pips i {
+  background: radial-gradient(circle at 38% 32%, #e08b6f, #ad412b 68%, #7e2c1c);
+  border-color: #6d2417;
+}
+.fight-pips i.lost {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--ink-faint);
+  box-shadow: none;
+  opacity: 0.55;
+  scale: 0.82;
+}
+.fight-line {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  min-height: 1.2em;
+  border-top: 1px dashed var(--ink-faint);
+  font: 500 19px/1.2 var(--hand);
+  color: var(--ink-soft);
+}
+.fight-line.urgent {
+  color: var(--vermilion);
+  font-weight: 700;
+  animation: fight-warn 0.5s ease-in-out infinite alternate;
+}
+@keyframes fight-warn {
+  from { opacity: 1; }
+  to { opacity: 0.5; }
+}
+.fight-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.fight-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 10px;
+  background: #fffaf099;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 5px 8px 4px 9px / 8px 4px 9px 5px;
+  font: 600 16px/1 var(--text);
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.fight-controls button:hover {
+  background: var(--wash);
+}
+.fight-controls .fight-strike {
+  background: #f3d9d2a6;
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+  font-weight: 700;
+}
+.fight-controls .fight-strike:hover {
+  background: #efc3b8cc;
+}
+.fight-controls .fight-guard.held,
+.fight-controls .fight-guard[aria-pressed="true"] {
+  background: radial-gradient(circle at 40% 30%, #f3f7ea, #d7e2c6 80%);
+  border-color: var(--moss-deep);
+  color: var(--moss-deep);
+}
+.fight-controls kbd {
+  padding: 2px 5px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: 600 11px/1 var(--text);
+  opacity: 0.65;
+}
+
+/* While a fight is on, the bag and journal notes are put away: only the fight and the menu work. */
+body.in-fight .action-bar .pace {
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .fight-card {
+    top: calc(max(var(--edge), env(safe-area-inset-top)) + 46px);
+  }
+}
+@media (pointer: coarse) {
+  .fight-controls kbd {
+    display: none;
+  }
+}
+.calm .fight-card {
+  rotate: none;
+}
+.calm .fight-line.urgent {
+  animation: none;
+}
+.calm .fight-pips i {
+  transition: none;
+}

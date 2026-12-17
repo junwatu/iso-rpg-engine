@@ -1,21 +1,34 @@
 import { dot } from '../../../engine/camera.js'
 
 // Project into the same CSS pixels used by the pointer, independent of device scale.
+// Friendly people carry a paper tag that opens the ground menu; outlaws carry a vermilion one
+// that is only a warning.
 export class Names {
   constructor(npcs, choose) {
-    this.labels = npcs.map((npc) => {
-      const button = document.createElement('button')
-      button.className = 'npc-name'
-      button.textContent = npc.name
+    this.choose = choose
+    this.labels = []
+    for (const npc of npcs) this.add(npc)
+  }
+
+  add(npc, { hostile = false } = {}) {
+    const button = document.createElement('button')
+    button.className = 'npc-name' + (hostile ? ' hostile' : '')
+    button.textContent = npc.name
+    if (hostile) {
+      button.title = 'Outlaw — keep a weapon in hand'
+      button.tabIndex = -1
+    } else {
       const show = (event) => {
         event.preventDefault()
         const { left, bottom } = button.getBoundingClientRect()
-        choose(npc, { left, top: bottom })
+        this.choose(npc, { left, top: bottom })
       }
       button.onclick = button.oncontextmenu = show
-      document.body.append(button)
-      return { npc, button }
-    })
+    }
+    document.body.append(button)
+    const label = { npc, button, hostile }
+    this.labels.push(label)
+    return label
   }
 
   update({ camera, canvas }) {
@@ -39,7 +52,13 @@ export class Names {
   }
 
   at({ x, y }) {
-    return this.labels.find((label) => !label.button.hidden && y >= label.y - label.height &&
-      y <= label.y && Math.abs(x - label.x) <= Math.max(10, label.height * 0.24))?.npc
+    return this.labels.find(
+      (label) =>
+        !label.hostile &&
+        !label.button.hidden &&
+        y >= label.y - label.height &&
+        y <= label.y &&
+        Math.abs(x - label.x) <= Math.max(10, label.height * 0.24),
+    )?.npc
   }
 }

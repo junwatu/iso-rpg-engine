@@ -29,6 +29,7 @@ export class Engine {
   cut = null // { position, radius, strength }: a circle in which plants in front of it open up
   marker = null // { position: [x, z], radius, strength }: a ring on the ground, in metres
   softness = 0 // how far everything but the characters is blurred, as a share of the image height
+  renderScale = 1 // multiplies the device pixel ratio; lower values save work on slow cards
   debugView = 0
   #lighting = ''
   #picture = ''
@@ -90,7 +91,7 @@ export class Engine {
   // characters move, which costs next to nothing. Without either, nothing is drawn at all.
   render(time = performance.now() / 1000) {
     const { canvas, camera, renderer } = this
-    const scale = window.devicePixelRatio
+    const scale = window.devicePixelRatio * this.renderScale
     const [width, height] = [canvas.clientWidth, canvas.clientHeight].map((length) =>
       Math.max(2, 2 * Math.round((length * scale) / 2)),
     )
