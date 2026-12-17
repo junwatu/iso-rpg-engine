@@ -21,7 +21,8 @@ export const REGIONS = {
     soil: [{ meadow: 1 }, { litter: 1 }],
     grass: { open: 'meadow', wood: 'woodland' },
     plants: [
-      { species: 'oak', where: 'wood', each: 16 },
+      { species: 'oak', where: 'wood', each: 60 },
+      { species: 'sessileoak', where: 'wood', each: 30 },
       { species: 'birch', where: 'wood', each: 40 },
       { species: 'birch', where: 'edge', each: 24 },
       { species: 'hazel', where: 'edge', each: 18 },
@@ -35,6 +36,9 @@ export const REGIONS = {
       { species: 'reed', where: 'shallows', each: 0.7, patch: 9 },
       { species: 'iris', where: 'waterside', each: 1.1, patch: 7 },
       { species: 'lily', where: 'deep', each: 0.9, patch: 11 },
+      { species: 'birdcherry', where: 'edge', each: 14 },
+      { species: 'oaksapling', where: 'wood', each: 34 },
+      { species: 'oaksapling', where: 'edge', each: 46 },
     ],
   },
   goldacre: {
@@ -62,6 +66,10 @@ export const REGIONS = {
       { species: 'poppy', where: 'hay', each: 1.6, patch: 10 },
       { species: 'cornflower', where: 'hay', each: 2.4, patch: 8 },
       { species: 'poppy', where: 'hedge', each: 3 },
+      { species: 'fieldmaple', where: 'hedge', each: 2 },
+      { species: 'fieldmaple', where: 'wood', each: 20 },
+      { species: 'crabapple', where: 'hedge', each: 3 },
+      { species: 'crabapple', where: 'wood', each: 34 },
     ],
   },
   elderwood: {
@@ -81,6 +89,8 @@ export const REGIONS = {
       { species: 'mossylog', where: 'wood', each: 60 },
       { species: 'flyagaric', where: 'edge', each: 8, patch: 5 },
       { species: 'rootfan', where: 'wood', each: 140 },
+      { species: 'hornbeam', where: 'wood', each: 22 },
+      { species: 'elmsnag', where: 'wood', each: 140 },
     ],
   },
   bluebells: {
@@ -93,11 +103,14 @@ export const REGIONS = {
     soil: [{ meadow: 0.7, litter: 0.3 }, { litter: 1 }],
     grass: { open: 'lawn', wood: null },
     plants: [
-      { species: 'beech', where: 'wood', each: 15 },
+      { species: 'beech', where: 'wood', each: 28 },
+      { species: 'beechold', where: 'wood', each: 30 },
       { species: 'holly', where: 'edge', each: 26 },
       { species: 'bluebell', where: 'wood', each: 0.5, patch: 20 },
       { species: 'ramsons', where: 'wood', each: 1, patch: 13 },
       { species: 'hollowlog', where: 'wood', each: 180 },
+      { species: 'whitebeam', where: 'edge', each: 40 },
+      { species: 'whitebeam', where: 'wood', each: 90 },
     ],
   },
   darkfir: {
@@ -120,6 +133,10 @@ export const REGIONS = {
       { species: 'fireweed', where: 'open', each: 1.2, patch: 11 },
       { species: 'deadfall', where: 'open', each: 70 },
       { species: 'porcini', where: 'edge', each: 16, patch: 4 },
+      { species: 'sprucesapling', where: 'wood', each: 30 },
+      { species: 'sprucestorm', where: 'wood', each: 64 },
+      { species: 'firdead', where: 'wood', each: 150 },
+      { species: 'firdead', where: 'open', each: 160 },
     ],
   },
   highlands: {
@@ -143,6 +160,8 @@ export const REGIONS = {
       { species: 'granite', where: 'anywhere', each: 45 },
       { species: 'granite', where: 'crag', each: 5 },
       { species: 'scree', where: 'crag', each: 6 },
+      { species: 'pinesnow', where: 'wood', each: 20 },
+      { species: 'stonepine', where: 'wood', each: 60 },
     ],
   },
   heath: {
@@ -167,6 +186,9 @@ export const REGIONS = {
       { species: 'gorse', where: 'open', each: 7, patch: 19 },
       { species: 'moorgrass', where: 'open', each: 5 },
       { species: 'erratic', where: 'open', each: 90 },
+      { species: 'rowanold', where: 'wood', each: 90 },
+      { species: 'downybirch', where: 'wood', each: 52 },
+      { species: 'downybirch', where: 'edge', each: 85 },
     ],
   },
   fen: {
@@ -193,6 +215,9 @@ export const REGIONS = {
       { species: 'rush', where: 'waterside', each: 2, patch: 6 },
       { species: 'marigold', where: 'waterside', each: 2, patch: 9 },
       { species: 'lily', where: 'deep', each: 1.4, patch: 10 },
+      { species: 'whitewillow', where: 'edge', each: 70 },
+      { species: 'alderold', where: 'wood', each: 70 },
+      { species: 'downybirch', where: 'edge', each: 75 },
     ],
   },
   coast: {
@@ -216,6 +241,7 @@ export const REGIONS = {
       { species: 'seaholly', where: 'dune', each: 6, patch: 9 },
       { species: 'driftwood', where: 'beach', each: 30 },
       { species: 'basalt', where: 'beach', each: 45, patch: 30 },
+      { species: 'aleppopine', where: 'wood', each: 12 },
     ],
   },
   sunward: {
@@ -240,6 +266,11 @@ export const REGIONS = {
       { species: 'rockrose', where: 'open', each: 16 },
       { species: 'limestone', where: 'hedge', each: 9 },
       { species: 'limestone', where: 'fallow', each: 40 },
+      { species: 'cypressold', where: 'roadside', each: 14 },
+      { species: 'cypressold', where: 'hedge', each: 70 },
+      { species: 'cypressold', where: 'wood', each: 90 },
+      { species: 'holmoak', where: 'wood', each: 34 },
+      { species: 'oliveold', where: 'wood', each: 60 },
     ],
   },
   blight: {
@@ -261,6 +292,7 @@ export const REGIONS = {
       { species: 'splintered', where: 'anywhere', each: 45 },
       { species: 'scoria', where: 'anywhere', each: 22 },
       { species: 'obsidian', where: 'open', each: 26, patch: 9 },
+      { species: 'ashdead', where: 'wood', each: 36 },
     ],
   },
   emberwood: {
@@ -273,11 +305,13 @@ export const REGIONS = {
     soil: [{ dry: 0.6, litter: 0.4 }, { litter: 1 }],
     grass: { open: 'prairie', wood: 'woodland' },
     plants: [
-      { species: 'maple', where: 'wood', each: 15 },
+      { species: 'maple', where: 'wood', each: 30 },
+      { species: 'mapleold', where: 'wood', each: 28 },
       { species: 'redmaple', where: 'edge', each: 26 },
       { species: 'leaflitter', where: 'wood', each: 1.6 },
       { species: 'swordfern', where: 'wood', each: 9 },
       { species: 'quartz', where: 'anywhere', each: 120 },
+      { species: 'maplesapling', where: 'wood', each: 44 },
     ],
   },
   downs: {
@@ -298,6 +332,8 @@ export const REGIONS = {
       { species: 'lupin', where: 'open', each: 3, patch: 18 },
       { species: 'yarrow', where: 'open', each: 4, patch: 14 },
       { species: 'chalk', where: 'open', each: 160 },
+      { species: 'europeanaspen', where: 'wood', each: 28 },
+      { species: 'aspensapling', where: 'wood', each: 30 },
     ],
   },
 }

@@ -39,6 +39,9 @@ const SUMMER_ASPEN = { leaf: '#5b7a32', tips: '#9db45a' }
 export const SPECIES = {
   // Stillmere
   oak: tree('English Oak', { seed: 334, height: 13 }, 10, [0.85, 1.15], 0.55),
+  sessileoak: tree('Sessile Oak', { seed: 12, height: 13 }, 11, [0.85, 1.15], 0.55),
+  birdcherry: tree('Bird Cherry', { seed: 4, height: 9 }, 6, [0.75, 1.1], 0.22),
+  oaksapling: tree('English Oak', { seed: 334, height: 4.4, habit: 'sapling' }, 3, [0.8, 1.2], 0.12),
   birch: tree('Silver Birch', { seed: 8, height: 13 }, 4.5, [0.75, 1.1], 0.2),
   hazel: plant('Common Hazel', 3, 2.2, [0.5, 0.9], { trunk: 0.3, resource: 'bush' }),
   bracken: plant('Bracken', 4, 0.8, [0.6, 1.1]),
@@ -57,6 +60,8 @@ export const SPECIES = {
   poplar: tree('Lombardy', { seed: 4, height: 16 }, 4.6, [0.85, 1.1], 0.35),
   hawthorn: tree('Common Hawthorn', { seed: 6, height: 4.4 }, 3, [0.55, 0.95], 0.3),
   appletree: tree('Apple Tree', { seed: 3, height: 4.6 }, 5, [0.85, 1.1], 0.25),
+  fieldmaple: tree('Field Maple', { seed: 5, height: 9 }, 5.5, [0.7, 1.05], 0.25),
+  crabapple: tree('European Crab Apple', { seed: 3, height: 6.5 }, 4.5, [0.7, 1.05], 0.2),
   sunflower: plant('Common Sunflower', 2, 0.6, [0.85, 1.1]),
   rapeseed: plant('Rapeseed', 5, 0.5, [0.75, 1]),
   cabbage: plant('Cabbage', 4, 0.5, [0.8, 1.15], light),
@@ -67,6 +72,8 @@ export const SPECIES = {
   // The Elderwood
   chestnut: tree('Sweet Chestnut', { seed: 41, height: 12, habit: 'moss' }, 11, [0.85, 1.15], 0.7),
   yew: tree('English Yew', { seed: 12, height: 9 }, 8, [0.7, 1.1], 0.5),
+  hornbeam: tree('European Hornbeam', { seed: 7, height: 12 }, 8, [0.8, 1.1], 0.4),
+  elmsnag: tree('Wych Elm', { seed: 14, height: 11, habit: 'dead' }, 6, [0.7, 1.05], 0.35),
   royalfern: plant('Royal Fern', 2, 1.4, [0.6, 1]),
   ostrichfern: plant('Ostrich Fern', 5, 1.1, [0.7, 1.1]),
   mossylog: plant('Mossy Fallen Timber', 5, 2, [1, 1.7], { sink: 0.05 }),
@@ -76,6 +83,8 @@ export const SPECIES = {
 
   // Bluebell Hills
   beech: tree('European Beech', { seed: 21, height: 15 }, 9.5, [0.8, 1.1], 0.5),
+  beechold: tree('European Beech', { seed: 21, height: 13, habit: 'old' }, 10.5, [0.85, 1.15], 0.6),
+  whitebeam: tree('White Beam', { seed: 5, height: 9 }, 5, [0.7, 1.05], 0.25),
   holly: tree('English Holly', { seed: 9, height: 6 }, 4, [0.5, 1], 0.25),
   bluebell: plant('English Bluebell', 4, 0.36, [0.8, 1.3], light),
   ramsons: plant('Ramsons', 6, 0.4, [0.8, 1.2], light),
@@ -83,7 +92,10 @@ export const SPECIES = {
 
   // Darkfir Forest
   spruce: tree('Norway Spruce', { seed: 12, height: 17 }, 6.5, [0.6, 1.05], 0.35),
+  sprucesapling: tree('Norway Spruce', { seed: 12, height: 4.2, habit: 'sapling' }, 2.6, [0.7, 1.15], 0.12),
+  sprucestorm: tree('Norway Spruce', { seed: 12, height: 15, habit: 'storm' }, 6, [0.65, 1.05], 0.35),
   silverfir: tree('European Silver Fir', { seed: 7, height: 18 }, 7, [0.65, 1], 0.4),
+  firdead: tree('European Silver Fir', { seed: 7, height: 12, habit: 'dead' }, 5, [0.7, 1.05], 0.3),
   bilberry: plant('Bilberry', 3, 0.7, [0.7, 1.2], { ...light, resource: 'bush' }),
   ladyfern: plant('Lady Fern', 9, 0.7, [0.7, 1.2]),
   fireweed: plant('Fireweed', 5, 0.5, [0.7, 1.1]),
@@ -93,7 +105,9 @@ export const SPECIES = {
 
   // The Greyback Highlands
   pine: tree('Scots Pine', { seed: 5, height: 14 }, 7, [0.75, 1.1], 0.35),
+  pinesnow: tree('Scots Pine', { seed: 5, height: 13, habit: 'snow' }, 7, [0.75, 1.05], 0.35),
   larch: tree('European Larch', { seed: 8, height: 15, ...SUMMER_LARCH }, 6, [0.7, 1.05], 0.3),
+  stonepine: tree('Swiss Stone Pine', { seed: 4, height: 11 }, 6, [0.7, 1.0], 0.32),
   dwarfpine: tree('Mountain Pine', { seed: 4, height: 3.4 }, 3.4, [0.6, 1.1], 0.3),
   granite: rock('Banded Gneiss', 3, {}, 2.2, [0.6, 2], { trunk: 0.8, sink: 0.25 }),
   scree: rock('Alpine Scree', 6, {}, 2.2, [0.7, 1.3], { sink: 0.05 }),
@@ -105,6 +119,8 @@ export const SPECIES = {
 
   // Hollow Heath
   rowan: tree('European Rowan', { seed: 6, height: 7.5 }, 5, [0.7, 1.1], 0.2),
+  rowanold: tree('European Rowan', { seed: 6, height: 7.5, habit: 'old' }, 5.5, [0.75, 1.05], 0.22),
+  downybirch: tree('Downy Birch', { seed: 5, height: 8 }, 4, [0.65, 1.0], 0.2),
   heather: plant('Common Heather', 4, 0.6, [0.8, 1.4], light),
   bellheather: plant('Bell Heather', 2, 0.6, [0.8, 1.3], light),
   gorse: plant('Western Gorse', 5, 1.2, [0.9, 1.7], { resource: 'bush' }),
@@ -117,6 +133,8 @@ export const SPECIES = {
 
   // Candlefen
   alder: tree('Black Alder', { seed: 11, height: 12 }, 6, [0.75, 1.1], 0.3),
+  alderold: tree('Black Alder', { seed: 11, height: 12, habit: 'old' }, 6.5, [0.8, 1.1], 0.35),
+  whitewillow: tree('White Willow', { seed: 3, height: 11 }, 8, [0.8, 1.1], 0.45),
   willow: tree('Weeping Willow', { seed: 3, height: 10 }, 9, [0.8, 1.1], 0.5),
   cattail: plant('Broadleaf Cattail', 2, 0.4, [0.6, 0.95]),
   bulrush: plant('Common Bulrush', 4, 0.5, [0.7, 1.1]),
@@ -126,6 +144,7 @@ export const SPECIES = {
 
   // Saltwind Coast
   seapine: tree('Maritime Pine', { seed: 9, height: 13, habit: 'windswept' }, 9, [0.7, 1.1], 0.4),
+  aleppopine: tree('Aleppo Pine', { seed: 9, height: 12 }, 8.5, [0.7, 1.05], 0.4),
   marram: plant('Marram Grass', 4, 0.8, [0.7, 1.1]),
   seaholly: plant('Sea Holly', 3, 0.6, [0.8, 1.3], light),
   driftwood: plant('Bleached Driftwood', 6, 1.8, [0.8, 1.6], { sink: 0.04 }),
@@ -134,7 +153,10 @@ export const SPECIES = {
 
   // Sunward Terraces
   cypress: tree('Italian Cypress', { seed: 2, height: 12 }, 3, [0.7, 1.1], 0.35),
+  cypressold: tree('Italian Cypress', { seed: 2, height: 11, habit: 'old' }, 3.2, [0.7, 1.05], 0.38),
   olive: tree('Mediterranean Olive', { seed: 14, height: 5 }, 5, [0.8, 1.1], 0.35),
+  oliveold: tree('Mediterranean Olive', { seed: 14, height: 5, habit: 'old' }, 5.5, [0.85, 1.15], 0.4),
+  holmoak: tree('Holm Oak', { seed: 5, height: 9 }, 7.5, [0.75, 1.05], 0.42),
   lavender: plant('English Lavender', 3, 0.4, [0.95, 1.25], light),
   vine: plant('Grapevine', 5, 0.8, [0.8, 0.95]),
   rockrose: plant('Gum Rockrose', 4, 1.6, [0.5, 0.9]),
@@ -142,6 +164,7 @@ export const SPECIES = {
 
   // The Withered March
   deadoak: tree('Turkey Oak', { seed: 17, height: 13, habit: 'dead' }, 8, [0.7, 1.1], 0.45),
+  ashdead: tree('Golden Ash', { seed: 19, height: 11, habit: 'dead' }, 7, [0.7, 1.05], 0.35),
   charred: tree('Black Locust', { seed: 6, height: 10, habit: 'charred' }, 5, [0.7, 1.1], 0.3),
   thorns: plant('Blackthorn', 8, 3, [0.4, 0.8], { trunk: 0.3, resource: 'bush' }),
   splintered: plant('Splintered Stump', 3, 1.5, [0.8, 1.5], { trunk: 0.4 }),
@@ -153,6 +176,8 @@ export const SPECIES = {
 
   // Emberwood
   maple: tree('Sugar Maple', { seed: 5, height: 14, autumn: 0.9 }, 9, [0.75, 1.1], 0.4),
+  mapleold: tree('Sugar Maple', { seed: 5, height: 13, autumn: 0.9, habit: 'old' }, 10, [0.8, 1.1], 0.45),
+  maplesapling: tree('Sugar Maple', { seed: 5, height: 4.6, autumn: 0.9, habit: 'sapling' }, 3, [0.8, 1.15], 0.13),
   redmaple: tree('Japanese Maple', { seed: 3, height: 5, autumn: 1 }, 5, [0.8, 1.2], 0.25),
   leaflitter: plant('Maple Leaf Litter', 4, 0.7, [1, 1.7], light),
   swordfern: plant('Western Sword Fern', 6, 1, [0.6, 1]),
@@ -160,6 +185,8 @@ export const SPECIES = {
 
   // Larkspur Downs
   aspen: tree('Quaking Aspen', { seed: 7, height: 12, ...SUMMER_ASPEN }, 4.4, [0.7, 1.1], 0.2),
+  europeanaspen: tree('European Aspen', { seed: 4, height: 12 }, 6, [0.75, 1.05], 0.28),
+  aspensapling: tree('Quaking Aspen', { seed: 7, height: 4.2, habit: 'sapling', ...SUMMER_ASPEN }, 2.6, [0.75, 1.15], 0.12),
   feathergrass: plant('Giant Feather Grass', 5, 1.4, [0.6, 1]),
   lupin: plant('Large-leaved Lupine', 3, 0.6, [0.7, 1.1]),
   yarrow: plant('Common Yarrow', 4, 0.5, [0.8, 1.1]),
