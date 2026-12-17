@@ -1,29 +1,86 @@
-@font-face {
-  font-family: Cinzel;
-  font-weight: 600;
-  src: url("../assets/ui/cinzel.woff2") format("woff2");
-  font-display: swap;
-}
+/* The shared skin: a naturalist's field notebook. Cream paper, sepia ink, moss and vermilion
+   pencil; see the screens for how each page is laid out. */
 
 @font-face {
-  font-family: "Source Sans 3";
-  font-weight: 200 900;
-  src: url("../assets/ui/source.woff2") format("woff2");
+  font-family: "IM Fell English";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/ui/fell.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "IM Fell English";
+  font-style: italic;
+  font-weight: 400;
+  src: url("../assets/ui/fell-italic.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  src: url("../assets/ui/garamond-italic.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/ui/garamond.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 500;
+  src: url("../assets/ui/garamond.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 600;
+  src: url("../assets/ui/garamond.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  font-style: normal;
+  font-weight: 500;
+  src: url("../assets/ui/caveat.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  font-style: normal;
+  font-weight: 700;
+  src: url("../assets/ui/caveat.woff2") format("woff2");
   font-display: swap;
 }
 
 :root {
-  --display: Cinzel, Georgia, serif;
-  --text: "Source Sans 3", sans-serif;
-  --ivory: #fff1d4;
-  --gold: #f1cd86;
-  --muted: #c2b6a4;
-  --brass: #a1804e;
-  --rule: #ba945753;
+  --display: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --hand: Caveat, "Bradley Hand", "Segoe Print", cursive;
+  --text: "EB Garamond", "Iowan Old Style", Georgia, serif;
+  --ink: #2e261d;
+  --ink-soft: #56493b;
+  --ink-faint: #8a7b67;
+  --paper: #f6eedb;
+  --paper-hi: #fffaf0;
+  --paper-lo: #e5d5b5;
+  --paper-edge: #cbb892;
+  --moss: #4f6a41;
+  --moss-deep: #3a4f31;
+  --moss-light: #7d9563;
+  --vermilion: #ad412b;
+  --ochre: #c08a3c;
+  --wash: #edcf8770;
   --grain: url("../assets/ui/grain.webp");
-  --leather: var(--grain), radial-gradient(ellipse at top, #413125, #211a18 52%, #151414);
-  --rim: inset 0 0 0 3px #130f0c, inset 0 0 0 4px var(--rule), inset 0 0 23px #0009, 0 6px 20px #0008;
-  --highlight: linear-gradient(100deg, #184548, #112527);
+  --paper-bg: var(--grain),
+    radial-gradient(ellipse at 18% 0%, #fffbf2 0, transparent 58%),
+    radial-gradient(ellipse at 96% 102%, #dfceac 0, transparent 56%),
+    linear-gradient(105deg, #f8f0de, #f2e7cf 52%, #ecdfc3);
+  --shadow: 3px 4px 0 #2e261d24, 0 12px 26px #1a11082e;
   --edge: clamp(8px, 2vw, 24px);
   --bottom: max(var(--edge), env(safe-area-inset-bottom));
 }
@@ -33,8 +90,8 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--ivory);
-  outline-offset: -3px;
+  outline: 2px dashed var(--vermilion);
+  outline-offset: 2px;
 }
 
 html,
@@ -42,7 +99,9 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: #060504;
+  background: #17120d;
+  color: var(--ink);
+  font: 16px/1.4 var(--text);
 }
 [hidden] {
   display: none !important;
@@ -55,7 +114,7 @@ body {
   touch-action: none;
 }
 
-/* The stick that appears under a thumb. */
+/* The stick that appears under a thumb, drawn like a pencil ring on the grass. */
 .stick {
   position: fixed;
   left: -56px;
@@ -64,19 +123,19 @@ body {
   height: 112px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(closest-side, #15141499, #15141455);
-  border: 1px solid var(--brass);
   box-sizing: border-box;
-  box-shadow: var(--rim);
+  background: radial-gradient(closest-side, #f6eedbb8, #f6eedb4d);
+  border: 2px dashed #2e261db3;
+  box-shadow: 0 4px 12px #0003;
 }
 .stick i {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 46px;
-  height: 46px;
-  margin: -23px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 32%, var(--gold), #6d4d1c);
-  box-shadow: 0 0 0 2px #120d08;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+  background: radial-gradient(circle at 38% 32%, #8aa26f, #4f6a41 62%, #36492d);
+  box-shadow: 0 0 0 3px #f6eedb, 0 0 0 4.5px #2e261d, 0 3px 6px #0004;
 }

@@ -1,40 +1,67 @@
+/* The journal is a ruled notebook page: red margin rule, ink headings, taped specimen cards. */
+
 .journal {
   position: fixed;
   inset: auto max(var(--edge), env(safe-area-inset-right)) calc(var(--bottom) + 82px) auto;
-  width: min(372px, 100vw - 2 * var(--edge));
+  width: min(384px, 100vw - 2 * var(--edge));
   max-height: calc(100dvh - var(--bottom) - 92px - env(safe-area-inset-top));
   box-sizing: border-box;
   margin: 0;
-  padding: 0 clamp(12px, 4vw, 20px) 14px;
+  padding: 0 16px 14px 44px;
   overflow: auto;
   overscroll-behavior: contain;
   user-select: none;
   -webkit-touch-callout: none;
   scrollbar-width: thin;
-  scrollbar-color: var(--brass) transparent;
+  scrollbar-color: var(--ink-faint) transparent;
+  border-radius: 4px 10px 6px 12px / 9px 5px 12px 6px;
+  background-color: var(--paper);
+  background-image:
+    var(--grain),
+    repeating-linear-gradient(180deg, transparent 0 27px, #6f5f4a24 27px 28px),
+    linear-gradient(90deg, transparent 0 33px, #ad412b4d 33px 34px, transparent 34px),
+    radial-gradient(ellipse at 18% 0%, #fffbf2 0, transparent 58%),
+    radial-gradient(ellipse at 96% 102%, #dfceac 0, transparent 56%),
+    linear-gradient(105deg, #f8f0de, #f2e7cf 52%, #ecdfc3);
+  background-size: 170px 170px, auto, auto, auto, auto, auto;
+  background-blend-mode: soft-light, multiply, normal, normal, normal, normal;
 }
 .journal header {
+  position: relative;
   display: flex;
   align-items: center;
   height: 62px;
-  font: 600 18px/1.2 var(--display);
-  color: var(--gold);
+  margin-bottom: 14px;
+  font: 400 24px/1.1 var(--display);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+.journal header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  rotate: -0.2deg;
+  background: var(--ink-faint);
+  opacity: 0.55;
 }
 .journal header button {
   position: absolute;
-  right: 7px;
-  top: 8px;
+  right: -8px;
+  top: 6px;
   width: 44px;
   height: 44px;
   background: none;
   border: 0;
-  font: 24px var(--text);
-  color: var(--muted);
+  font: 400 26px/1 var(--text);
+  color: var(--ink-soft);
   cursor: pointer;
-  box-shadow: none;
 }
 .journal header button:hover {
-  color: var(--gold);
+  color: var(--vermilion);
 }
 .journal-progress {
   display: flex;
@@ -44,175 +71,231 @@
 .journal-progress progress {
   appearance: none;
   flex: 1;
-  height: 9px;
-  background: #16100d;
-  border: 1px solid #997344;
-  border-radius: 5px;
+  height: 10px;
+  box-sizing: border-box;
+  background: #fbf5e6;
+  border: 1.4px solid var(--ink-soft);
+  border-radius: 4px 7px 5px 8px / 7px 4px 8px 5px;
   overflow: hidden;
+  box-shadow: inset 0 1px 2px #2e261d1f;
 }
 .journal-progress progress::-webkit-progress-bar {
-  background: #16100d;
+  background: transparent;
 }
 .journal-progress progress::-webkit-progress-value {
-  background: linear-gradient(#f5da9a, #d8b06a 45%, #8f6a2e);
+  background: linear-gradient(90deg, #86a067, #55754a 65%, #425b39);
 }
 .journal-progress progress::-moz-progress-bar {
-  background: linear-gradient(#f5da9a, #d8b06a 45%, #8f6a2e);
+  background: linear-gradient(90deg, #86a067, #55754a 65%, #425b39);
 }
 .journal-progress span {
-  font: 500 14px var(--text);
-  color: var(--muted);
+  font: 700 19px/1 var(--hand);
+  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .journal-totals {
-  margin: 10px 0 0;
-  padding: 8px 10px 9px;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: #131211a6;
-  font-size: 13px;
-  line-height: 1.35;
-  color: var(--ivory);
+  margin: 12px 0 0;
+  padding: 8px 50px 9px 11px;
+  border: 1px solid var(--ink-faint);
+  border-radius: 5px 8px 4px 9px / 8px 4px 9px 5px;
+  rotate: 0.25deg;
+  background:
+    url("../../assets/ui/ink-sprig.svg") right 5px center / 44px no-repeat,
+    #fbf5e6d9;
+  font: italic 400 15px/1.38 var(--text);
+  color: var(--ink-soft);
+  box-shadow: 1px 2px 0 #2e261d1c;
 }
 .journal-totals b {
   display: block;
   margin-bottom: 2px;
-  font: 600 11px var(--display);
-  letter-spacing: 0.12em;
+  font: 600 10.5px/1.2 var(--text);
+  font-style: normal;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--vermilion);
 }
 .journal h2 {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 18px 0 8px;
-  font: 600 17px/1.2 var(--display);
-  color: var(--gold);
+  gap: 9px;
+  margin: 20px 0 10px;
+  font: italic 400 20px/1.2 var(--display);
+  color: var(--ink);
 }
 .journal h2::after {
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--rule);
+  background: repeating-linear-gradient(90deg, var(--ink-faint) 0 5px, transparent 5px 9px);
+  opacity: 0.7;
 }
 .journal h2 span {
   order: 1;
-  font: 500 14px var(--text);
-  color: var(--muted);
+  font: 700 18px/1 var(--hand);
+  color: var(--vermilion);
 }
 .places {
   display: grid;
-  gap: 5px;
+  gap: 9px;
 }
 .journal .place {
-  padding: 8px 11px 9px;
-  border: 1px solid #785e3e;
-  border-radius: 3px;
-  background: radial-gradient(ellipse at 50% 68%, #65513769, transparent 80%), #131211;
-  box-shadow: inset 0 0 10px #000a, 0 1px 1px #ffffff19;
+  padding: 9px 12px 10px;
+  border: 1.3px solid var(--ink-soft);
+  border-radius: 6px 9px 5px 10px / 9px 5px 10px 6px;
+  background: #fffaf0e6;
+  box-shadow: 2px 2px 0 #2e261d22;
+}
+.journal .place:nth-child(odd) {
+  rotate: -0.25deg;
+}
+.journal .place:nth-child(even) {
+  rotate: 0.3deg;
 }
 .journal .place strong {
   display: block;
-  font: 600 16px/1.25 var(--display);
-  color: var(--gold);
+  font: 400 20px/1.18 var(--display);
+  color: var(--ink);
 }
 .journal .place small {
-  display: block;
-  margin-top: 1px;
-  font-size: 13px;
-  color: var(--muted);
+  display: inline-block;
+  margin-top: 3px;
+  font: 600 10.5px/1.2 var(--text);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--vermilion);
 }
 .journal .place p {
   margin: 5px 0 0;
-  font-size: 14px;
-  line-height: 1.3;
-  color: var(--ivory);
+  font: italic 400 15.5px/1.32 var(--text);
+  color: var(--ink-soft);
 }
 .journal .place em {
   display: block;
-  margin-top: 6px;
+  margin-top: 7px;
   padding-top: 6px;
-  border-top: 1px solid var(--rule);
+  border-top: 1px dashed var(--ink-faint);
+  font: 500 14px/1.3 var(--text);
   font-style: normal;
-  font-size: 13px;
-  line-height: 1.3;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 .journal .place em b {
-  color: var(--gold);
-  font-weight: 600;
+  font: 700 17px/1.1 var(--hand);
+  color: var(--moss-deep);
+  margin-right: 2px;
 }
 .journal .place.missing {
-  padding: 6px 10px 7px;
-  border-color: var(--rule);
-  background: #17130f;
+  position: relative;
+  padding: 7px 4px 8px 20px;
+  border: 0;
+  border-radius: 0;
+  background: none;
   box-shadow: none;
+  rotate: none;
+}
+.journal .place.missing::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  border: 1.3px solid var(--ink-faint);
 }
 .journal .place.missing small {
-  font: 600 11px var(--display);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--brass);
+  display: block;
+  margin: 0;
+  font: 600 10.5px/1.1 var(--text);
+  letter-spacing: 0.16em;
+  color: var(--ochre);
 }
 .journal .place.missing p {
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--muted);
+  margin: 2px 0 0;
+  font: 500 18px/1.22 var(--hand);
+  color: var(--ink-soft);
 }
 .journal-note {
   margin: 10px 0 0;
-  font-size: 13px;
-  line-height: 1.3;
-  color: var(--muted);
+  font: italic 400 15px/1.35 var(--text);
+  color: var(--ink-faint);
 }
 @media (max-height: 540px) {
   .journal {
     bottom: var(--bottom);
-    max-height: calc(100dvh - var(--bottom) - 8px);
+    max-height: calc(100dvh - var(--bottom) - 10px);
+    padding-left: 38px;
   }
-  .journal header { height: 48px; }
-  .journal header button { top: 3px; }
+  .journal header { height: 48px; font-size: 21px; }
+  .journal header button { top: 1px; }
 }
 
+/* A discovery arrives as a taped index card. */
 .discovery {
   position: fixed;
   z-index: 7;
-  top: max(calc(var(--edge) + 4px), env(safe-area-inset-top));
+  top: max(calc(var(--edge) + 10px), env(safe-area-inset-top));
   left: 50%;
-  translate: -50% -10px;
+  translate: -50% -12px;
   opacity: 0;
   pointer-events: none;
   display: grid;
   justify-items: center;
-  gap: 2px;
+  gap: 1px;
   max-width: min(380px, calc(100vw - 2 * var(--edge)));
   box-sizing: border-box;
-  padding: 9px 20px 11px;
+  padding: 11px 24px 12px;
   text-align: center;
+  rotate: -0.8deg;
+  border-radius: 6px 10px 7px 11px / 10px 6px 11px 7px;
   transition: opacity 0.35s, translate 0.35s;
+}
+.discovery::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 78px;
+  height: 19px;
+  translate: -50% 0;
+  rotate: 2deg;
+  background: repeating-linear-gradient(90deg, #d9c48bc4 0 5px, #ccb478c4 5px 10px);
+  box-shadow: 0 1px 2px #0000002a;
+  clip-path: polygon(0 16%, 4% 0, 96% 5%, 100% 22%, 98% 88%, 93% 100%, 5% 95%, 0 80%);
+}
+.discovery::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  bottom: -11px;
+  width: 44px;
+  height: 30px;
+  rotate: 14deg;
+  background: url("../../assets/ui/ink-sprig.svg") center / contain no-repeat;
+  pointer-events: none;
 }
 .discovery.show {
   opacity: 1;
   translate: -50% 0;
 }
 .discovery em {
-  font: 600 11px var(--display);
+  font: 600 10.5px/1.2 var(--text);
   font-style: normal;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--vermilion);
 }
 .discovery strong {
-  font: 600 20px/1.2 var(--display);
-  color: var(--gold);
+  font: 400 23px/1.15 var(--display);
+  color: var(--ink);
 }
 .discovery span {
-  font-size: 14px;
-  line-height: 1.3;
-  color: var(--ivory);
+  font: 500 15px/1.3 var(--text);
+  color: var(--ink-soft);
 }
 .discovery span b {
-  color: var(--gold);
-  font-weight: 600;
+  font: 700 18px/1.1 var(--hand);
+  color: var(--moss-deep);
+  margin-right: 2px;
 }

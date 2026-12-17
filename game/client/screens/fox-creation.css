@@ -1,10 +1,14 @@
 /* Additions to creation.css for the fox screen. */
 .creation .note {
   margin: 0;
-  color: var(--ivory);
-  font-size: 14px;
+  font: italic 400 15.5px/1.35 var(--text);
+  color: var(--ink-soft);
 }
 .creation .people .swatches {
   grid-template-columns: repeat(3, 1fr);
   padding: 4px 0;
+  gap: 8px;
+}
+.creation .people .swatch {
+  width: min(100%, 56px);
 }

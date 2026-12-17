@@ -1,12 +1,15 @@
+/* Paper surfaces shared by every overlay, then pace, stamina and the menus on the ground. */
+
 .action-bar, .ground-actions, .backpack, .journal, .discovery, .scoreboard, .npc-name {
-  background: var(--leather);
-  background-blend-mode: soft-light;
-  border: 1px solid var(--brass);
-  border-radius: 6px;
-  box-shadow: var(--rim);
-  font: 15px/1.15 var(--text);
-  color: var(--ivory);
-  text-shadow: 0 1px 3px #000b;
+  background-color: var(--paper);
+  background-image: var(--paper-bg);
+  background-size: 170px 170px, auto, auto, auto;
+  background-blend-mode: soft-light, normal, normal, normal;
+  border: 1.5px solid var(--ink);
+  border-radius: 7px 11px 8px 12px / 11px 7px 12px 8px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: 16px/1.35 var(--text);
 }
 
 .action-bar {
@@ -19,120 +22,168 @@
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 62px 1fr 62px;
-  padding: 6px;
-  border-radius: 36px;
+  align-items: center;
+  padding: 8px 9px 8px 10px;
+  rotate: -0.4deg;
+}
+/* A strip of masking tape holding the bar to the scene. */
+.action-bar::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 28px;
+  width: 68px;
+  height: 17px;
+  rotate: -4deg;
+  background: repeating-linear-gradient(90deg, #d9c48bb3 0 5px, #ccb478b3 5px 10px);
+  box-shadow: 0 1px 2px #00000026;
+  clip-path: polygon(0 18%, 4% 0, 96% 6%, 100% 24%, 98% 86%, 93% 100%, 5% 94%, 0 78%);
+  pointer-events: none;
 }
 .action-bar:has(.bag-toggle) {
   width: min(434px, 96vw);
   grid-template-columns: 62px 1fr 62px 62px;
 }
-.action-bar button, .ground-actions button, .scoreboard button {
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  background: none;
-  border: 0;
-}
+
 .action-bar .pace {
+  position: relative;
   display: grid;
   place-content: center;
+  justify-items: center;
+  justify-self: center;
+  width: 58px;
+  height: 58px;
+  box-sizing: border-box;
   padding: 0;
-  aspect-ratio: 1;
-  background: radial-gradient(#5d442e, #16100d 65%);
-  color: var(--gold);
-  font-weight: 600;
-  border: 1px solid var(--brass);
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 2px #100c09, inset 0 0 0 3px var(--rule);
+  cursor: pointer;
+  color: var(--ink);
+  font: 700 15px/1 var(--hand);
+  background: radial-gradient(circle at 50% 42%, #fffaf0aa, #f3e8cf00 70%);
+  border: 1.6px solid var(--ink);
+  border-radius: 51% 49% 50% 50% / 49% 51% 49% 51%;
+  box-shadow: 1px 2px 0 #2e261d2b;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+/* A second, looser ring, as if stamped by hand. */
+.action-bar .pace::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  rotate: -7deg;
+  border: 1px solid var(--ink-faint);
+  border-radius: 47% 53% 49% 51% / 51% 49% 52% 48%;
+  opacity: 0.55;
+  pointer-events: none;
 }
 .pace::before {
   content: "";
-  width: 38px;
-  height: 33px;
-  background: url("../../assets/ui/walk.webp") center / contain no-repeat;
+  width: 32px;
+  height: 28px;
+  margin-bottom: 1px;
+  background: url("../../assets/ui/ink-walk.svg") center / contain no-repeat;
 }
 .pace[aria-pressed="true"]::before {
-  background-image: url("../../assets/ui/run.webp");
+  background-image: url("../../assets/ui/ink-run.svg");
 }
 .bag-toggle::before {
-  background-image: url("../../assets/ui/bag.webp");
-}
-.journal-toggle {
-  position: relative;
+  background-image: url("../../assets/ui/ink-bag.svg");
 }
 .journal-toggle::before {
-  width: 34px;
-  height: 30px;
-  background-image: url("../../assets/ui/journal.svg");
+  width: 31px;
+  height: 27px;
+  background-image: url("../../assets/ui/ink-journal.svg");
+}
+.action-bar .pace:is(:hover, [aria-expanded="true"], [aria-pressed="true"]) {
+  background: radial-gradient(circle at 50% 42%, #f0d58ecc, #edcf8755 78%);
+  border-color: var(--vermilion);
+}
+.action-bar .pace:is(:hover, [aria-expanded="true"])::after {
+  border-color: var(--vermilion);
+  opacity: 0.8;
 }
 .journal-toggle b {
   position: absolute;
-  top: -2px;
-  right: -3px;
+  top: -7px;
+  right: -7px;
   box-sizing: border-box;
-  min-width: 19px;
-  height: 19px;
+  min-width: 22px;
+  height: 22px;
   padding: 0 4px;
   display: grid;
   place-content: center;
-  border: 1px solid #5c3f1c;
-  border-radius: 10px;
-  background: var(--gold);
-  color: #2a1c0c;
-  font: 700 12px/1 var(--text);
-  text-shadow: none;
+  rotate: 8deg;
+  border: 1.6px solid var(--vermilion);
+  border-radius: 52% 48% 50% 50% / 48% 52% 50% 50%;
+  background: var(--paper-hi);
+  color: var(--vermilion);
+  font: 700 14px/1 var(--hand);
+  box-shadow: 0 1px 2px #2e261d33;
 }
+
 .action-bar .stamina {
   display: grid;
   grid-template-columns: 1fr auto;
+  align-items: baseline;
   align-content: center;
+  gap: 1px 8px;
+  padding: 1px 10px 0 4px;
   text-align: left;
-  font-weight: 600;
-  gap: 3px;
-  padding: 0 14px;
+  cursor: pointer;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  font: inherit;
+}
+.stamina span {
+  font: 600 11px/1.1 var(--text);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 .stamina output {
+  font: 700 21px/1 var(--hand);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
-  color: var(--gold);
 }
 .stamina meter {
   appearance: none;
   grid-column: 1 / -1;
   width: 100%;
-  height: 9px;
-  background: #16100d;
-  border: 1px solid #997344;
-  border-radius: 5px;
+  height: 10px;
+  box-sizing: border-box;
+  background: #fbf5e6;
+  border: 1.4px solid var(--ink-soft);
+  border-radius: 4px 7px 5px 8px / 7px 4px 8px 5px;
   overflow: hidden;
+  box-shadow: inset 0 1px 2px #2e261d1f;
 }
 .stamina meter::-webkit-meter-bar {
-  background: #16100d;
+  background: transparent;
   border: 0;
   height: 100%;
 }
 .stamina meter::-webkit-meter-optimum-value {
-  background: linear-gradient(#afd48b, #5a9567 45%, #30604c);
+  background: linear-gradient(90deg, #86a067, #55754a 65%, #425b39);
 }
 .stamina meter::-moz-meter-bar {
-  background: linear-gradient(#afd48b, #5a9567 45%, #30604c);
+  background: linear-gradient(90deg, #86a067, #55754a 65%, #425b39);
 }
 .stamina strong {
   grid-column: 1 / -1;
-  font-weight: 400;
-  color: var(--muted);
+  font: 500 15px/1.1 var(--hand);
+  font-weight: 500;
+  color: var(--ink-faint);
   text-align: center;
-  font-size: 14px;
+  padding-top: 1px;
 }
-.stamina:enabled:hover strong, .npc-name:hover, .npc-name:focus-visible {
-  color: var(--gold);
-}
-.action-bar .pace:is(:hover, [aria-expanded="true"]), .scoreboard button:hover {
-  border-color: var(--gold);
-  background: var(--highlight);
+.stamina:enabled:hover strong {
+  color: var(--vermilion);
 }
 .action-bar button:disabled, .ground-actions button:disabled {
   cursor: default;
-  color: var(--muted);
 }
 
 .ground-actions {
@@ -142,29 +193,39 @@
   overflow: auto;
   inset: auto;
   margin: 0;
-  padding: 8px;
+  padding: 6px 8px 9px;
   box-sizing: border-box;
-  min-width: 186px;
+  min-width: 198px;
+  rotate: -0.3deg;
 }
 .ground-actions strong {
   display: block;
-  text-align: center;
-  padding: 7px 12px 10px;
-  color: var(--gold);
-  font: 600 16px var(--display);
-  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  padding: 6px 10px 7px;
+  margin-bottom: 3px;
+  font: italic 400 18px/1.2 var(--display);
+  color: var(--ink);
+  border-bottom: 1px dashed var(--ink-faint);
 }
 .ground-actions button {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 9px 12px;
+  padding: 8px 10px;
   min-height: 38px;
-  font-size: 16px;
+  font: 500 16px/1.25 var(--text);
+  color: var(--ink);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 2px 5px 3px 5px;
 }
 .ground-actions button:enabled:is(:hover, :focus-visible) {
-  background: var(--highlight);
-  box-shadow: inset 2px 0 var(--gold);
+  background: linear-gradient(100deg, #edcf8788, #edcf8740);
+  box-shadow: inset 2px 0 var(--vermilion);
+}
+.ground-actions button:disabled {
+  color: var(--ink-faint);
 }
 @media (pointer: coarse) {
   .ground-actions button { min-height: 44px; }
@@ -175,19 +236,27 @@
   top: 0;
   left: 0;
   transform: translate(-50%, -100%);
-  padding: 6px 14px;
-  font: 600 14px var(--display);
+  padding: 3px 11px 4px;
+  font: 400 16px/1.15 var(--display);
+  color: var(--ink);
   cursor: pointer;
+  rotate: -1.5deg;
+  box-shadow: 2px 2px 0 #2e261d33, 0 4px 10px #00000026;
 }
 .npc-name::after {
   content: "";
   position: absolute;
-  bottom: -4px;
+  bottom: -5px;
   left: calc(50% - 4px);
   width: 8px;
   height: 8px;
   rotate: 45deg;
-  background: var(--brass);
+  background: var(--paper);
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+.npc-name:hover, .npc-name:focus-visible {
+  color: var(--vermilion);
 }
 
 .scoreboard {
@@ -199,32 +268,45 @@
   overflow: auto;
   top: max(var(--edge), env(safe-area-inset-top));
   left: 50%;
-  transform: translateX(-50%);
+  translate: -50% 0;
+  rotate: 0.35deg;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 4px;
-  padding: 12px;
+  gap: 3px 10px;
+  padding: 11px 14px 12px;
   text-align: center;
 }
 .scoreboard strong {
-  font: 600 clamp(14px, 3.5vw, 17px) var(--display);
-  color: var(--gold);
+  font: 400 18px/1.25 var(--display);
+  color: var(--ink);
+}
+.scoreboard output {
+  font: italic 400 15px/1.25 var(--text);
+  color: var(--ink-soft);
 }
 .scoreboard button {
   grid-area: 1 / 2 / 3 / 3;
-  padding: 0 12px;
-  min-height: 44px;
-  border-left: 1px solid var(--rule);
-  color: var(--muted);
+  padding: 0 10px;
+  min-height: 40px;
+  background: none;
+  border: 0;
+  border-left: 1px dashed var(--ink-faint);
+  color: var(--ink-soft);
+  font: 600 15px var(--text);
+  cursor: pointer;
 }
-.scoreboard:has(button[hidden]) { grid-template-columns: 1fr; }
+.scoreboard button:hover {
+  color: var(--vermilion);
+}
+.scoreboard:has(button[hidden]) {
+  grid-template-columns: 1fr;
+}
 .training-result {
   grid-column: 1 / -1;
-  font-size: clamp(13px, 4vw, 15px);
-  border-top: 1px solid var(--rule);
-  margin-top: 4px;
-  padding-top: 7px;
-  color: var(--gold);
-  line-height: 1.4;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ink-faint);
+  font: 500 17px/1.35 var(--hand);
+  color: var(--moss-deep);
   white-space: pre-line;
 }
