@@ -1,0 +1,77 @@
+{
+  "cells": [
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 0,
+      "frame": 1,
+      "index": 0,
+      "label": "Side",
+      "mean_luma": 0.0741,
+      "near_black": 0.8417,
+      "rect": [
+        2,
+        35,
+        480,
+        380
+      ],
+      "row": 0,
+      "time": 0.0
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 1,
+      "frame": 1,
+      "index": 1,
+      "label": "3/4 front",
+      "mean_luma": 0.0696,
+      "near_black": 0.8504,
+      "rect": [
+        484,
+        35,
+        480,
+        380
+      ],
+      "row": 0,
+      "time": 0.0
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 0,
+      "frame": 1,
+      "index": 2,
+      "label": "Front",
+      "mean_luma": 0.0412,
+      "near_black": 0.922,
+      "rect": [
+        2,
+        450,
+        480,
+        380
+      ],
+      "row": 1,
+      "time": 0.0
+    },
+    {
+      "blank": false,
+      "clipped": 0.0,
+      "col": 1,
+      "frame": 1,
+      "index": 3,
+      "label": "3/4 back",
+      "mean_luma": 0.0827,
+      "near_black": 0.8121,
+      "rect": [
+        484,
+        450,
+        480,
+        380
+      ],
+      "row": 1,
+      "time": 0.0
+    }
+  ],
+  "sheet": "/Users/equan_p/.minimax/sessions/mvs_cda1076538e3484991289391a207b098/workspace/iso-rpg-engine/tools/fox/preview/fox-flat.png"
+}

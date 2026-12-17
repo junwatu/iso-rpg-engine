@@ -175,7 +175,8 @@ export class Skeleton {
       [/^(thigh|shin)/, legs, limbs],
       [/^(foot|toe)/, legs, legs],
     ]
-    const found = this.names.map((name) => kinds.find(([pattern]) => pattern.test(name)))
+    // Joints outside the humanoid naming keep their shape (ears, tails, extra spines).
+    const found = this.names.map((name) => kinds.find(([pattern]) => pattern.test(name)) ?? [name, 1, 1])
     const thigh = this.rest.translation[this.names.indexOf('thigh.L') * 3 + 1]
     return {
       length: Float32Array.from(found, ([, long]) => long),
