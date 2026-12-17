@@ -1,4 +1,4 @@
-.action-bar, .ground-actions, .backpack, .scoreboard, .npc-name {
+.action-bar, .ground-actions, .backpack, .journal, .discovery, .scoreboard, .npc-name {
   background: var(--leather);
   background-blend-mode: soft-light;
   border: 1px solid var(--brass);
@@ -21,6 +21,10 @@
   grid-template-columns: 62px 1fr 62px;
   padding: 6px;
   border-radius: 36px;
+}
+.action-bar:has(.bag-toggle) {
+  width: min(434px, 96vw);
+  grid-template-columns: 62px 1fr 62px 62px;
 }
 .action-bar button, .ground-actions button, .scoreboard button {
   color: inherit;
@@ -52,6 +56,31 @@
 }
 .bag-toggle::before {
   background-image: url("../../assets/ui/bag.webp");
+}
+.journal-toggle {
+  position: relative;
+}
+.journal-toggle::before {
+  width: 34px;
+  height: 30px;
+  background-image: url("../../assets/ui/journal.svg");
+}
+.journal-toggle b {
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  box-sizing: border-box;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  display: grid;
+  place-content: center;
+  border: 1px solid #5c3f1c;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #2a1c0c;
+  font: 700 12px/1 var(--text);
+  text-shadow: none;
 }
 .action-bar .stamina {
   display: grid;

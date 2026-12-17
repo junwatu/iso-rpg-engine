@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 33" width="38" height="33">
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a4a24"/>
+      <stop offset="1" stop-color="#3a2010"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff5dc"/>
+      <stop offset="0.55" stop-color="#f1cd86"/>
+      <stop offset="1" stop-color="#b48844"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9582f"/>
+      <stop offset="1" stop-color="#7c2a15"/>
+    </linearGradient>
+  </defs>
+  <path d="M3.2 8.6 C8 6.2 14 6.4 19 9.4 C24 6.4 30 6.2 34.8 8.6 L34.8 26.2 C30 24 24 24.2 19 27.2 C14 24.2 8 24 3.2 26.2 Z" fill="url(#cover)" stroke="#241409" stroke-width="1"/>
+  <path d="M5 8.2 C9.2 6.3 14 6.6 18.6 9.2 L18.6 25.2 C14 22.6 9.2 22.4 5 24.2 Z" fill="url(#page)" stroke="#8a6432" stroke-width="0.7"/>
+  <path d="M33 8.2 C28.8 6.3 24 6.6 19.4 9.2 L19.4 25.2 C24 22.6 28.8 22.4 33 24.2 Z" fill="url(#page)" stroke="#8a6432" stroke-width="0.7"/>
+  <g fill="none" stroke="#8a6432" stroke-width="0.9" stroke-linecap="round" opacity="0.75">
+    <path d="M8 11.4 C10 10.6 12.4 10.7 14.8 12"/>
+    <path d="M8 14.6 C10 13.8 12.4 13.9 14.8 15.2"/>
+    <path d="M8 17.8 C10 17 12.4 17.1 14.8 18.4"/>
+    <path d="M8 21 C9.6 20.4 11.4 20.4 13.2 21.2"/>
+    <path d="M23.2 12 C25.6 10.7 28 10.6 30 11.4"/>
+    <path d="M23.2 15.2 C25.6 13.9 28 13.8 30 14.6"/>
+    <path d="M23.2 18.4 C25.6 17.1 28 17 30 17.8"/>
+    <path d="M23.2 21.2 C25 20.4 26.8 20.4 28.4 21"/>
+  </g>
+  <path d="M19 9.4 L19 27.2" stroke="#5a3418" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M20.6 23.6 L22.6 29.4 L21.1 28.4 L19.8 30.4 L18.8 24.6 Z" fill="url(#ribbon)" stroke="#5c1e0e" stroke-width="0.5"/>
+</svg>

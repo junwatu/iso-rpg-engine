@@ -27,6 +27,7 @@ export class Walker {
   exhausted = false
   work = null
   sparring = null // the partner to face, independent of travel direction
+  boons = null // summed journal boons, read every frame so new ones apply at once
   strideX = 0
   strideZ = 1
   #action = null
@@ -50,8 +51,16 @@ export class Walker {
     return this.#swim.plant
   }
 
+  get #walkPace() {
+    return this.walk * (1 + (this.boons?.walk ?? 0))
+  }
+
+  get #runPace() {
+    return this.run * (1 + (this.boons?.run ?? 0))
+  }
+
   get #usual() {
-    return this.running && !this.exhausted ? this.run : this.walk
+    return this.running && !this.exhausted ? this.#runPace : this.#walkPace
   }
 
   get action() {
@@ -110,8 +119,10 @@ export class Walker {
 
   #energy(seconds, running) {
     if (this.sparring) return
-    const refill = this.#action === 'sleep' ? SLEEP_RECOVERY : IDLE_RECOVERY
-    const rate = running ? -1 / ENDURANCE : 1 / refill
+    const refill = this.#action === 'sleep'
+      ? SLEEP_RECOVERY / (1 + (this.boons?.sleep ?? 0))
+      : IDLE_RECOVERY / (1 + (this.boons?.recovery ?? 0))
+    const rate = running ? -1 / (ENDURANCE * (1 + (this.boons?.endurance ?? 0))) : 1 / refill
     this.stamina = Math.max(0, Math.min(1, this.stamina + seconds * rate))
     // Wait for a useful reserve before automatically resuming the chosen pace.
     if (this.stamina < 1e-9) {
@@ -201,7 +212,8 @@ export class Walker {
     const { way, pace } = this.#direction(x, z)
     const depth = land.depth(x, z)
     const partner = this.sparring?.position
-    const fastest = this.#swim.pace * (partner ? this.walk : this.run) / drag(depth)
+    const wading = depth > 0.02 ? 1 + (this.boons?.water ?? 0) : 1
+    const fastest = this.#swim.pace * (partner ? this.#walkPace : this.#runPace) * wading / drag(depth)
     this.speed = approach(this.speed, Math.min(pace, fastest), PICK_UP, seconds)
     // Commit the weight to the feet before pushing off or walking out.
     if (actor.afloat) this.speed = Math.min(this.speed, fastest)
@@ -244,7 +256,7 @@ export class Walker {
       const next = land.slide([x, z], [x + Math.sin(travel) * step, z + Math.cos(travel) * step])
       actor.position = [next[0], actor.position[1], next[1]]
       distance = Math.hypot(next[0] - x, next[1] - z)
-      running = pace > this.walk && distance > this.walk * seconds
+      running = pace > this.#walkPace && distance > this.#walkPace * seconds
       if (this.path.length && distance < step * 0.2) this.path = [] // stuck
     }
     this.#swim.update(actor, land, this.motions, seconds, way !== null && distance > 0.05 * seconds)
@@ -266,7 +278,7 @@ export class Walker {
       const push = Math.min(1, Math.hypot(...this.steer))
       return push < 0.12
         ? { way: null, pace: 0 }
-        : { way: Math.atan2(...this.steer), pace: push < 0.6 ? this.walk : this.#usual }
+        : { way: Math.atan2(...this.steer), pace: push < 0.6 ? this.#walkPace : this.#usual }
     }
     const arrival = this.#approach ? 0.001 : ARRIVED
     while (this.path.length) {
@@ -285,7 +297,7 @@ export class Walker {
       left += Math.hypot(this.path[i][0] - this.path[i - 1][0], this.path[i][1] - this.path[i - 1][1])
     return {
       way: Math.atan2(tx - x, tz - z),
-      pace: Math.min(left > FAR || this.speed > this.walk ? this.#usual : this.walk, 0.6 + left * 3.2),
+      pace: Math.min(left > FAR || this.speed > this.#walkPace ? this.#usual : this.#walkPace, 0.6 + left * 3.2),
     }
   }
 
@@ -297,7 +309,7 @@ export class Walker {
     const idle = this.motions[idleClip]
     const run = this.motions[runClip]
     const walk = this.motions[this.walkClip]
-    const running = Math.min(1, Math.max(0, (this.speed - this.walk) / (this.run - this.walk)))
+    const running = Math.min(1, Math.max(0, (this.speed - this.#walkPace) / (this.#runPace - this.#walkPace)))
     const going = Math.min(1, this.speed / 0.9)
     this.gait = this.sparring ? approach(this.gait, going, 16, seconds) : going
     const legs = this.actor.sizes?.legs ?? 1

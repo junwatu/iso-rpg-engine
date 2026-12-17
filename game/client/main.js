@@ -20,9 +20,10 @@ import { Input } from './input/input.js'
 import { CreationScreen, savedHero } from './screens/creation.js'
 import { Backpack } from './screens/backpack.js'
 import { Hud } from './screens/hud.js'
+import { JournalScreen } from './screens/journal.js'
 import { Names } from './screens/names.js'
 import { Scoreboard } from './screens/scoreboard.js'
-import { loadTraining } from './training.js'
+import { loadJournal, loadTraining } from './training.js'
 
 const ZOOM = { min: 11, max: 40, start: 20, rate: 16 } // metres of view height, and how fast it follows
 const DRAW_BACK = 2.6 // the same when the game begins and the camera leaves the close view
@@ -46,7 +47,11 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
   const { fires } = harvest
   const hud = new Hud(walker, sparring, harvest, daylight)
   const backpack = new Backpack(hero.rig)
-  hud.bar.append(backpack.toggle)
+  const journal = loadJournal(hero.name)
+  walker.boons = journal.effects
+  const journalScreen = new JournalScreen(journal, () => backpack.panel.hidePopover())
+  hud.bar.append(journalScreen.toggle, backpack.toggle)
+  backpack.toggle.addEventListener('click', () => journalScreen.close())
   backpack.listen(input, sparring)
   const names = new Names(npcs, (npc, detail) => {
     const [x, , z] = npc.actor.position
@@ -69,7 +74,7 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
   })
   input.addEventListener('actions', ({ detail }) => choose(detail))
   input.addEventListener('interact', () => {
-    if (backpack.open) return
+    if (backpack.open || journalScreen.open) return
     const detail = { left: innerWidth / 2, top: innerHeight / 2 }
     const pit = fires.ahead(hero)
     if (pit) return hud.choose(detail, null, null, null, pit)
@@ -82,11 +87,20 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
   input.addEventListener('back', () => {
     hud.dismiss()
     backpack.panel.hidePopover()
+    journalScreen.close()
   })
   input.addEventListener('page', ({ detail }) => {
     hud.dismiss()
-    if (detail === 'inventory' || detail === 'character') backpack.togglePage(detail === 'character')
-    else backpack.panel.hidePopover()
+    if (detail === 'inventory' || detail === 'character') {
+      journalScreen.close()
+      backpack.togglePage(detail === 'character')
+    } else if (detail === 'map') {
+      backpack.panel.hidePopover()
+      journalScreen.togglePanel()
+    } else {
+      backpack.panel.hidePopover()
+      journalScreen.close()
+    }
   })
   input.addEventListener('pace', () => hud.toggle())
   input.addEventListener('zoom', ({ detail }) => {
@@ -95,11 +109,14 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
   })
   input.addEventListener('turn', ({ detail }) => camera.turn(detail))
 
-  return (seconds) => {
-    const browsing = input.device === 'controller' && (backpack.open || hud.open)
+  const frame = (seconds) => {
+    const browsing = input.device === 'controller' && (backpack.open || hud.open || journalScreen.open)
     walker.steer = browsing ? null : input.steer && camera.toGround(input.steer)
     guide.update(seconds, input.lead)
     walker.update(seconds)
+    const found = journal.visit(hero.position)
+    if (found.length) journalScreen.announce(found)
+    journalScreen.update()
     if (daylight.advance(seconds, walker.sleepSeconds, walker.moving)) engine.sun = daylight.sun
     fires.advance(daylight.elapsed)
     if (!walker.action) fires.resting = null
@@ -128,6 +145,9 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
     engine.softness = settle(engine.softness, 0, DRAW_BACK * 2, seconds, 1e-5)
     engine.render()
   }
+  frame.journal = journal
+  frame.journalScreen = journalScreen
+  return frame
 }
 
 async function start(screen) {
@@ -198,7 +218,10 @@ async function start(screen) {
     )
   }
   view = createGame(engine, realm, hero, walker, input, npcs, daylight)
-  Object.assign(window, { engine, hero, walker, land: realm.land, realm, advance, wardrobe }) // for the console
+  Object.assign(window, {
+    engine, hero, walker, land: realm.land, realm, advance, wardrobe,
+    journal: view.journal, journalScreen: view.journalScreen,
+  }) // for the console
 }
 
 const screen = PLACE ? null : new CreationScreen()

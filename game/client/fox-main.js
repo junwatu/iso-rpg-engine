@@ -16,7 +16,9 @@ import { Guide } from './guide.js'
 import { Input } from './input/input.js'
 import { FoxCreationScreen, savedFox } from './screens/fox-creation.js'
 import { Hud } from './screens/hud.js'
+import { JournalScreen } from './screens/journal.js'
 import { Names } from './screens/names.js'
+import { loadJournal } from './training.js'
 import props from '../assets/props/props.glb?url'
 import woodland from '../assets/props/woodland.glb?url'
 
@@ -38,6 +40,10 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
 
   const guide = new Guide(engine, realm.land, walker)
   const hud = new Hud(walker, null, null, daylight) // no sparring, no herbs, no firepits: a fox has no hands
+  const journal = loadJournal(hero.name)
+  walker.boons = journal.effects
+  const journalScreen = new JournalScreen(journal)
+  hud.bar.append(journalScreen.toggle)
   const names = new Names(npcs, (npc, detail) => {
     const [x, , z] = npc.actor.position
     hud.choose(detail, () => guide.travel([x, z]), null, npc)
@@ -56,8 +62,15 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
   input.addEventListener('actions', ({ detail }) => choose(detail))
   input.addEventListener('focus', ({ detail }) => hud.focus(detail))
   input.addEventListener('confirm', (event) => hud.confirm(event))
-  input.addEventListener('back', () => hud.dismiss())
-  input.addEventListener('page', () => hud.dismiss())
+  input.addEventListener('back', () => {
+    hud.dismiss()
+    journalScreen.close()
+  })
+  input.addEventListener('page', ({ detail }) => {
+    hud.dismiss()
+    if (detail === 'map') journalScreen.togglePanel()
+    else journalScreen.close()
+  })
   input.addEventListener('pace', () => hud.toggle())
   input.addEventListener('zoom', ({ detail }) => {
     zoom = Math.min(ZOOM.max, Math.max(ZOOM.min, zoom * detail))
@@ -65,11 +78,14 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
   })
   input.addEventListener('turn', ({ detail }) => camera.turn(detail))
 
-  return (seconds) => {
-    const browsing = input.device === 'controller' && hud.open
+  const frame = (seconds) => {
+    const browsing = input.device === 'controller' && (hud.open || journalScreen.open)
     walker.steer = browsing ? null : input.steer && camera.toGround(input.steer)
     guide.update(seconds, input.lead)
     walker.update(seconds)
+    const found = journal.visit(hero.position)
+    if (found.length) journalScreen.announce(found)
+    journalScreen.update()
     if (daylight.advance(seconds, walker.sleepSeconds, walker.moving)) engine.sun = daylight.sun
     for (const npc of npcs) npc.update(seconds, hero, false)
     hud.update()
@@ -89,6 +105,9 @@ function createGame(engine, realm, hero, walker, input, npcs, daylight) {
     engine.softness = settle(engine.softness, 0, DRAW_BACK * 2, seconds, 1e-5)
     engine.render()
   }
+  frame.journal = journal
+  frame.journalScreen = journalScreen
+  return frame
 }
 
 async function start(screen) {
@@ -172,7 +191,10 @@ async function start(screen) {
     )
   }
   view = createGame(engine, realm, hero, walker, input, npcs, daylight)
-  Object.assign(window, { engine, hero, walker, land: realm.land, realm, advance, daylight }) // for the console
+  Object.assign(window, {
+    engine, hero, walker, land: realm.land, realm, advance, daylight,
+    journal: view.journal, journalScreen: view.journalScreen,
+  }) // for the console
 }
 
 const screen = PLACE ? null : new FoxCreationScreen()
